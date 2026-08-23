@@ -1,132 +1,510 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<title>MYSTERYLANE — Bermuda Wloch Continuum</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 SLI.raw · RAUMSCHIFF · COSMAT · UFO · BIL · FORK</title>
 
 <style>
-  body {
-    background:#05070d; color:#e2e8f0;
-    font-family:system-ui, sans-serif;
-    margin:0; padding:20px;
-  }
-  h1 { font-size:22px; margin-bottom:6px; }
-  p.sub { color:#94a3b8; margin-top:0; font-size:14px; }
-  .block {
-    background:#0f121a; border:1px solid #1f2533;
-    padding:16px; border-radius:10px; margin-bottom:20px;
-  }
-  .title { font-size:16px; margin-bottom:8px; color:#7dd3fc; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background: #05070d;
+  color: #e2e8f0;
+  font-family: 'Consolas', 'Courier New', monospace;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse at 50% 50%, #05070d, #000000);
+}
+.container {
+  max-width: 1100px;
+  width: 100%;
+  background: rgba(10,10,20,0.3);
+  border: 1px solid rgba(100,200,180,0.03);
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 100px rgba(0,0,0,0.8);
+}
+.header {
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  margin-bottom: 16px;
+}
+.header h1 {
+  font-size: 28px;
+  background: linear-gradient(90deg, #00ccff, #ff66ff, #ffaa00, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 4px;
+}
+.header .sub {
+  color: #445555;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+.header .sub .sli { color: #00ccff; }
+.header .sub .cosmat { color: #ff66ff; }
+
+.sli-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width:700px){ .sli-grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:450px){ .sli-grid { grid-template-columns:1fr; } }
+
+.sli-card {
+  background: rgba(10,10,20,0.2);
+  border: 1px solid rgba(255,255,255,0.02);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.sli-card .icon { font-size: 28px; }
+.sli-card .name {
+  color: #aab;
+  font-size: 11px;
+  font-weight: bold;
+  margin: 4px 0;
+}
+.sli-card .value {
+  font-size: 18px;
+  font-weight: bold;
+  font-family: monospace;
+}
+.sli-card .desc {
+  color: #445555;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  aspect-ratio: 16/9;
+  background: rgba(0,0,0,0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(0,204,255,0.02);
+  overflow: hidden;
+}
+#sliCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+.controls button {
+  background: rgba(20,35,35,0.2);
+  color: #668888;
+  border: 1px solid rgba(255,255,255,0.02);
+  padding: 5px 16px;
+  border-radius: 18px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 9px;
+  transition: all 0.3s;
+}
+.controls button:hover { background: rgba(40,80,70,0.08); color: #aaeedd; }
+.controls button.active { background: rgba(40,80,70,0.06); color: #00ff88; }
+.controls button.sli { color: #00ccff; border-color: rgba(0,204,255,0.05); }
+.controls button.cosmat { color: #ff66ff; border-color: rgba(255,102,255,0.05); }
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 10px;
+  margin-top: 8px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 6px;
+  font-size: 7px;
+  color: #445555;
+  border: 1px solid rgba(255,255,255,0.01);
+}
+.status-bar .sli { color: #00ccff; }
+.status-bar .cosmat { color: #ff66ff; }
+
+.footer {
+  text-align: center;
+  margin-top: 8px;
+  color: #222;
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+.footer span { color: #00ccff; }
 </style>
 </head>
-
 <body>
 
-<h1>MYSTERYLANE — Bermuda Wloch Continuum</h1>
-<p class="sub">SLI.raw • COSMAT • UFO‑Learn • SETI‑Interpretation • BIL‑3E Mind‑Station • FORK‑NC‑Pipeline</p>
+<div class="container">
 
-<div class="block">
-  <div class="title">SLI.raw — Kosmischer Impuls</div>
-  <p id="sli"></p>
+<div class="header">
+  <h1>🚀 SLI.raw · RAUMSCHIFF</h1>
+  <div class="sub"><span class="sli">SLI</span> · <span class="cosmat">COSMAT</span> · UFO · BIL · FORK</div>
 </div>
 
-<div class="block">
-  <div class="title">COSMAT — Kosmisches Kalkül</div>
-  <p id="cosmat"></p>
+<div class="sli-grid">
+  <div class="sli-card">
+    <div class="icon">🌀</div>
+    <div class="name">SLI · IMPULS</div>
+    <div class="value" id="sliValue" style="color:#00ccff;">0</div>
+    <div class="desc">IX · XI · BOOST · wLOCH</div>
+  </div>
+  <div class="sli-card">
+    <div class="icon">📐</div>
+    <div class="name">COSMAT · KALKÜL</div>
+    <div class="value" id="cosmatValue" style="color:#ff66ff;">0</div>
+    <div class="desc">QI · IQQ · QUUEE · tiiummm</div>
+  </div>
+  <div class="sli-card">
+    <div class="icon">🛸</div>
+    <div class="name">UFO · SETI</div>
+    <div class="value" id="ufoValue" style="color:#ffaa00;">0</div>
+    <div class="desc">Anomalie · Resonanz</div>
+  </div>
+  <div class="sli-card">
+    <div class="icon">🧠</div>
+    <div class="name">BIL · FORK</div>
+    <div class="value" id="bilValue" style="color:#00ff88;">0</div>
+    <div class="desc">Mind · Bewegung</div>
+  </div>
 </div>
 
-<div class="block">
-  <div class="title">UFO‑Learn — Anomalien</div>
-  <p id="ufo"></p>
+<div class="canvas-wrap">
+  <canvas id="sliCanvas"></canvas>
 </div>
 
-<div class="block">
-  <div class="title">BIL‑3E — Mind‑Station</div>
-  <p id="bil"></p>
+<div class="controls">
+  <button class="active sli" id="btnStart">▶ START</button>
+  <button class="sli" id="btnSLI">🌀 SLI</button>
+  <button class="cosmat" id="btnCosmat">📐 COSMAT</button>
+  <button id="btnUFO">🛸 UFO</button>
+  <button id="btnBIL">🧠 BIL</button>
+  <button id="btnProof">🔮 PROOF</button>
+  <button id="btnReset">⟲ RESET</button>
 </div>
 
-<div class="block">
-  <div class="title">FORK‑NC — Bewegung</div>
-  <p id="fork"></p>
+<div class="status-bar">
+  <span class="sli">🚀 SLI: <span id="sliStatus">aktiv</span></span>
+  <span class="cosmat">📐 COSMAT: <span id="cosmatStatus">bereit</span></span>
+  <span>⏱️ <span id="timeStatus">00:00</span></span>
 </div>
 
-<script type="module">
+<div class="footer">
+  <span>🚀</span> SLI.raw · RAUMSCHIFF · COSMAT · UFO · BIL · FORK · <span>wieimmer4u</span>
+</div>
 
-    /* -------------------------------------------------------
-       1. SLI.raw — Mini‑BIOS
-       ------------------------------------------------------- */
-    import { TMP } from "./kit.js";
-    import { AXIOM } from "./SCHACH.js";
+</div>
 
-    const frame = TMP();
-    AXIOM(frame);
-    document.getElementById("sli").textContent =
-        "SLI-Frame geladen: " + JSON.stringify(frame);
+<script>
+// ============================================================
+// SLI.raw · RAUMSCHIFF · COSMAT · UFO · BIL · FORK
+// ============================================================
 
+// ===== CANVAS =====
+const canvas = document.getElementById('sliCanvas');
+const ctx = canvas.getContext('2d');
+let running = true;
+let time = 0;
+let sli = { ix: 0, xi: 0, boost: 0, wloch: 0, active: false };
+let cosmat = { qi: 0, iqq: 0, quuee: 0, tiiummm: 0 };
+let ufo = { anomaly: false, resonance: 0 };
+let bil = { mind: 0, fork: 0 };
 
-    /* -------------------------------------------------------
-       2. COSMAT — Kosmisches Kalkül
-       ------------------------------------------------------- */
-    import { COSMAT_CORE } from "./cosmat.core.js";
-    import { COSMAT_LEARN } from "./cosmat.learn.js";
-    import { COSMAT_SOLVE } from "./cosmat.solve.js";
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width || 700;
+  canvas.height = rect.height || (rect.width * 9/16) || 390;
+}
+window.addEventListener('resize', resizeCanvas);
 
-    const norms = { v_kepler: 30, theta_norm: 0.2, f_norm: 440 };
-    const row   = { x:12, y:5, v:340, dvdt:3, theta:0.9, f:445 };
+// ===== SLI ENGINE =====
+function updateSLI() {
+  const v = Math.sin(time / 2000) * 50 + 50;
+  const epoche = [81, 243, 27, 387420489][Math.floor((time / 3000) % 4)];
+  const tmpFront = Math.floor((time / 500) % 3);
+  const tmpBack = Math.floor((time / 500 + 1) % 3);
+  const validTMP = tmpFront === tmpBack;
 
-    const core  = COSMAT_CORE(row, norms);
-    const learn = COSMAT_LEARN(core);
-    const solve = COSMAT_SOLVE(core);
+  sli.active = validTMP && [81,243,27,387420489].includes(epoche);
+  sli.ix = v;
+  sli.xi = v * 0.777;
+  sli.boost = sli.ix * 4;
+  sli.wloch = (sli.ix + sli.xi) / 2;
 
-    document.getElementById("cosmat").textContent =
-        "COSMAT: " + JSON.stringify({core, learn, solve});
+  // COSMAT
+  const row = { x: Math.sin(time/1000)*10+12, y: Math.cos(time/1200)*5+5, v: 340 + Math.sin(time/800)*20 };
+  cosmat.qi = row.v - 30;
+  cosmat.iqq = Math.sin(time/900)*3;
+  cosmat.quuee = (row.x - row.y) * 0.7;
+  cosmat.tiiummm = (row.x + row.y) * 0.3;
 
+  // UFO
+  ufo.anomaly = Math.abs(cosmat.quuee) > 10;
+  ufo.resonance = cosmat.tiiummm;
 
-    /* -------------------------------------------------------
-       3. UFO‑Learn — SETI‑Interpretation
-       ------------------------------------------------------- */
-    import { UFO_LEARN } from "./ufo.learn.js";
-    import { UFO_SETI } from "./ufo.seti.js";
+  // BIL
+  bil.mind = Math.sin(time/1500) * 10 + 10;
+  bil.fork = Math.cos(time/1800) * 8 + 8;
 
-    const ufoData = UFO_LEARN(row);
-    const seti    = UFO_SETI(ufoData);
+  // DOM
+  document.getElementById('sliValue').textContent = sli.active ? `IX:${Math.round(sli.ix)} XI:${Math.round(sli.xi)}` : '⛔ inaktiv';
+  document.getElementById('sliValue').style.color = sli.active ? '#00ccff' : '#ff4444';
+  document.getElementById('cosmatValue').textContent = `QI:${cosmat.qi.toFixed(1)} IQQ:${cosmat.iqq.toFixed(1)}`;
+  document.getElementById('ufoValue').textContent = ufo.anomaly ? '⚠️ ANOMALIE' : `✓ ${ufo.resonance.toFixed(1)}`;
+  document.getElementById('bilValue').textContent = `🧠${bil.mind.toFixed(1)} 🌀${bil.fork.toFixed(1)}`;
+  document.getElementById('sliStatus').textContent = sli.active ? '🚀 aktiv' : '⛔ inaktiv';
+  document.getElementById('sliStatus').style.color = sli.active ? '#00ccff' : '#ff4444';
+  document.getElementById('cosmatStatus').textContent = '📐 läuft';
+}
 
-    document.getElementById("ufo").textContent =
-        "UFO/SETI: " + JSON.stringify({ufoData, seti});
+// ===== RENDER =====
+function render() {
+  const w = canvas.width, h = canvas.height;
+  const cx = w/2, cy = h/2;
+  const maxDim = Math.min(w, h);
 
+  ctx.clearRect(0, 0, w, h);
 
-    /* -------------------------------------------------------
-       4. BIL‑3E — Mind‑Station
-       ------------------------------------------------------- */
-    import { BIL_3E } from "./mind.bil.js";
+  // Hintergrund
+  const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, maxDim * 0.6);
+  grad.addColorStop(0, '#0a0a1a');
+  grad.addColorStop(0.5, '#050510');
+  grad.addColorStop(1, '#000000');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
 
-    const bil = BIL_3E(12, 5);
-    document.getElementById("bil").textContent =
-        "BIL‑3E: " + JSON.stringify(bil);
+  // SLI-Orbit
+  const orbitRadius = maxDim * 0.25;
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(0,204,255,0.05)';
+  ctx.lineWidth = 0.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, orbitRadius, 0, Math.PI * 2);
+  ctx.stroke();
 
+  // SLI-Punkte (IX, XI, BOOST, wLOCH)
+  const rot = time / 3000;
+  const points = [
+    { label: 'IX', val: sli.ix, color: '#00ccff', angle: 0 },
+    { label: 'XI', val: sli.xi, color: '#ff66ff', angle: Math.PI/2 },
+    { label: 'BOOST', val: sli.boost, color: '#ffaa00', angle: Math.PI },
+    { label: 'wLOCH', val: sli.wloch, color: '#00ff88', angle: 3*Math.PI/2 }
+  ];
 
-    /* -------------------------------------------------------
-       5. FORK‑NC — Bewegung
-       ------------------------------------------------------- */
-    import { NC_LIST } from "./nc.list.js";
-    import { NC_SYNC } from "./nc.sync.js";
-    import { NC_LOADER } from "./nc.loader.js";
-    import { NC_SYSTEM } from "./nc.system.js";
-    import { NC_RUN } from "./nc.run.js";
-    import { NC_SLI } from "./nc.sli.js";
+  for (const p of points) {
+    const dist = orbitRadius * (0.3 + (p.val / 200) * 0.5);
+    const angle = rot + p.angle;
+    const x = cx + Math.cos(angle) * dist;
+    const y = cy + Math.sin(angle) * dist;
+    const size = 3 + (p.val / 200) * 5;
 
-    const keys = ["W","A","S","D"];
-    const list = NC_LIST(keys);
-    const sync = NC_SYNC(list);
-    const load = NC_LOADER.packet("W");
-    const sys  = NC_SYSTEM.packet("W");
-    const run  = NC_RUN(sys);
-    const sli2 = NC_SLI(run);
+    ctx.shadowColor = p.color + '44';
+    ctx.shadowBlur = 20;
+    ctx.fillStyle = p.color + '88';
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
 
-    document.getElementById("fork").textContent =
-        "FORK-NC: " + JSON.stringify({list, sync, load, sys, run, sli2});
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#445555';
+    ctx.font = '7px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(p.label, x, y - size - 4);
+  }
 
+  // COSMAT-Linien
+  if (cosmat.qi !== 0) {
+    const lines = [
+      { val: cosmat.qi, color: '#ff66ff', angle: 0.2 },
+      { val: cosmat.iqq, color: '#ffaa00', angle: 1.5 },
+      { val: cosmat.quuee, color: '#00ff88', angle: 3.0 }
+    ];
+    for (const l of lines) {
+      const dist = maxDim * 0.1 + Math.abs(l.val) * 2;
+      const angle = rot + l.angle;
+      const x = cx + Math.cos(angle) * dist;
+      const y = cy + Math.sin(angle) * dist;
+      ctx.shadowColor = l.color + '22';
+      ctx.shadowBlur = 15;
+      ctx.fillStyle = l.color + '44';
+      ctx.beginPath();
+      ctx.arc(x, y, 2 + Math.abs(l.val) * 0.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // UFO Anomalie
+  if (ufo.anomaly) {
+    const anomalyX = cx + Math.sin(time / 2000) * maxDim * 0.15;
+    const anomalyY = cy + Math.cos(time / 2500) * maxDim * 0.1;
+    ctx.shadowColor = '#ff444444';
+    ctx.shadowBlur = 40;
+    ctx.fillStyle = '#ff444422';
+    ctx.beginPath();
+    ctx.arc(anomalyX, anomalyY, 10 + Math.sin(time / 500) * 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ff444466';
+    ctx.font = '8px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('⚠️ UFO', anomalyX, anomalyY + 14);
+  }
+
+  // BIL-Mind
+  const mindX = cx + Math.sin(time / 1500) * maxDim * 0.12;
+  const mindY = cy + Math.cos(time / 1800) * maxDim * 0.08;
+  ctx.shadowColor = '#00ff8844';
+  ctx.shadowBlur = 30;
+  ctx.fillStyle = '#00ff8822';
+  ctx.beginPath();
+  ctx.arc(mindX, mindY, 8 + Math.sin(time / 700) * 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#00ff8844';
+  ctx.font = '8px monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  ctx.fillText('🧠 BIL', mindX, mindY + 12);
+
+  // SLI-Status
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = sli.active ? '#00ccff44' : '#ff444444';
+  ctx.font = `${maxDim * 0.025}px monospace`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  ctx.fillText(sli.active ? '🚀 SLI · AKTIV' : '⛔ SLI · INAKTIV', cx, h - 16);
+
+  // Zeit
+  const seconds = Math.floor(time / 1000);
+  const minutes = Math.floor(seconds / 60);
+  document.getElementById('timeStatus').textContent =
+    `${String(minutes).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+// ===== UPDATE =====
+function update() {
+  if (!running) return;
+  time += 16;
+  updateSLI();
+  render();
+  requestAnimationFrame(update);
+}
+
+// ===== TOGGLES =====
+function triggerSLI() {
+  document.getElementById('btnSLI').classList.toggle('active');
+  console.log('🌀 SLI getriggert');
+}
+
+function triggerCosmat() {
+  document.getElementById('btnCosmat').classList.toggle('active');
+  console.log('📐 COSMAT getriggert');
+}
+
+function triggerUFO() {
+  document.getElementById('btnUFO').classList.toggle('active');
+  ufo.anomaly = !ufo.anomaly;
+  console.log('🛸 UFO toggled');
+}
+
+function triggerBIL() {
+  document.getElementById('btnBIL').classList.toggle('active');
+  bil.mind = bil.mind > 10 ? 5 : 15;
+  console.log('🧠 BIL toggled');
+}
+
+// ===== PROOF =====
+function showProof() {
+  const proof = document.createElement('div');
+  proof.style.cssText = `
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 9999; backdrop-filter: blur(20px);
+    font-family: 'Consolas', monospace;
+  `;
+  proof.innerHTML = `
+    <div style="text-align:center; padding:40px; border:1px solid rgba(0,204,255,0.1); border-radius:20px; background:rgba(10,10,20,0.6); max-width:450px;">
+      <div style="font-size:48px; color:#00ccff;">🚀</div>
+      <div style="color:#00ccff; font-size:20px; margin:12px 0; letter-spacing:4px;">SLI.raw · RAUMSCHIFF</div>
+      <div style="color:#88ddbb; font-size:13px; line-height:1.8;">
+        🌀 SLI: ${sli.active ? 'AKTIV' : 'INAKTIV'}<br>
+        📐 COSMAT: QI ${cosmat.qi.toFixed(1)} · IQQ ${cosmat.iqq.toFixed(1)}<br>
+        🛸 UFO: ${ufo.anomaly ? '⚠️ ANOMALIE' : '✓ OK'}<br>
+        🧠 BIL: ${bil.mind.toFixed(1)} · FORK ${bil.fork.toFixed(1)}
+      </div>
+      <button onclick="this.parentElement.parentElement.remove()" style="
+        margin-top:14px; background:rgba(20,35,35,0.2); color:#668888;
+        border:1px solid rgba(255,255,255,0.02); padding:6px 20px;
+        border-radius:18px; cursor:pointer; font-family:inherit; font-size:9px;
+      ">⏎ SCHLIESSEN</button>
+    </div>
+  `;
+  document.body.appendChild(proof);
+}
+
+// ===== RESET =====
+function resetAll() {
+  sli = { ix: 0, xi: 0, boost: 0, wloch: 0, active: false };
+  cosmat = { qi: 0, iqq: 0, quuee: 0, tiiummm: 0 };
+  ufo = { anomaly: false, resonance: 0 };
+  bil = { mind: 0, fork: 0 };
+  document.getElementById('btnStart').classList.remove('active');
+  document.getElementById('sliStatus').textContent = 'reset';
+  document.getElementById('cosmatStatus').textContent = 'bereit';
+}
+
+// ===== CONTROLS =====
+document.getElementById('btnStart').addEventListener('click', function() {
+  running = !running;
+  this.classList.toggle('active');
+  this.textContent = running ? '▶ START' : '⏸ PAUSE';
+  document.getElementById('sliStatus').textContent = running ? 'aktiv' : 'pausiert';
+  if (running) update();
+});
+
+document.getElementById('btnSLI').addEventListener('click', triggerSLI);
+document.getElementById('btnCosmat').addEventListener('click', triggerCosmat);
+document.getElementById('btnUFO').addEventListener('click', triggerUFO);
+document.getElementById('btnBIL').addEventListener('click', triggerBIL);
+document.getElementById('btnProof').addEventListener('click', showProof);
+document.getElementById('btnReset').addEventListener('click', resetAll);
+
+// ===== TASTATUR =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('btnStart').click(); }
+  if (e.key === 's' || e.key === 'S') document.getElementById('btnSLI').click();
+  if (e.key === 'c' || e.key === 'C') document.getElementById('btnCosmat').click();
+  if (e.key === 'u' || e.key === 'U') document.getElementById('btnUFO').click();
+  if (e.key === 'b' || e.key === 'B') document.getElementById('btnBIL').click();
+  if (e.key === 'p' || e.key === 'P') document.getElementById('btnProof').click();
+  if (e.key === 'x' || e.key === 'X') document.getElementById('btnReset').click();
+});
+
+// ===== INIT =====
+resizeCanvas();
+setTimeout(resizeCanvas, 200);
+update();
+
+console.log('🚀 SLI.raw · RAUMSCHIFF · COSMAT · UFO · BIL · FORK');
+console.log('🌀 SLI: IX · XI · BOOST · wLOCH');
+console.log('⌨️  Leertaste=Start  s=SLI  c=COSMAT  u=UFO  b=BIL  p=PROOF  x=Reset');
 </script>
 
 </body>
